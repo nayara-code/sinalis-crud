@@ -23,6 +23,32 @@ def _proximo_id(registros):
     return max((registro.get("id", 0) for registro in registros), default=0) + 1
 
 
+def existe_progresso_do_usuario(usuario_id):
+    """Retorna True se houver progresso ligado ao usuário informado."""
+    progressos = consultar_db(CAMINHO_DB, CHAVE)
+    return any(item.get("usuario_id") == usuario_id for item in progressos)
+
+
+def existe_progresso_da_trilha(trilha_id):
+    """Retorna True se houver progresso ligado à trilha informada."""
+    progressos = consultar_db(CAMINHO_DB, CHAVE)
+    return any(item.get("trilha_id") == trilha_id for item in progressos)
+
+
+def remover_progressos_do_usuario(usuario_id):
+    """Remove todos os progressos ligados ao usuário informado."""
+    progressos = consultar_db(CAMINHO_DB, CHAVE)
+    restantes = [item for item in progressos if item.get("usuario_id") != usuario_id]
+    salvar_db(CAMINHO_DB, CHAVE, restantes)
+
+
+def remover_progressos_da_trilha(trilha_id):
+    """Remove todos os progressos ligados à trilha informada."""
+    progressos = consultar_db(CAMINHO_DB, CHAVE)
+    restantes = [item for item in progressos if item.get("trilha_id") != trilha_id]
+    salvar_db(CAMINHO_DB, CHAVE, restantes)
+
+
 def registrar_progresso():
     print("\nUsuários disponíveis")
     usuarios = listar_usuarios()
@@ -91,6 +117,7 @@ def exibir_painel_corporativo():
         else 0
     )
     certificados = sum(bool(item.get("certificado_emitido")) for item in progressos)
+    pontuacao_total = sum(item.get("pontuacao_quiz", 0) for item in progressos)
     setores = {}
     for progresso in progressos:
         setor = progresso.get("setor", "Não informado")
@@ -98,6 +125,7 @@ def exibir_painel_corporativo():
 
     print("\nPainel corporativo de progresso e inclusão")
     print(f"Atividades monitoradas: {total}")
+    print(f"Pontuação total em quizzes: {pontuacao_total}")
     print(f"Taxa média geral de conclusão: {media:.1f}%")
     print(f"Certificados emitidos: {certificados}")
     print("Média de conclusão por setor/equipe:")
@@ -121,6 +149,10 @@ def atualizar_progresso():
         return
 
     print("Deixe em branco para manter o valor atual.")
+    novo_setor = input(f"Setor/equipe [{progresso['setor']}]: ").strip()
+    if novo_setor:
+        progresso["setor"] = novo_setor
+
     for campo, rotulo, minimo, maximo in (
         ("pontuacao_quiz", "Pontuação do quiz", 0, None),
         ("streak_dias", "Dias consecutivos", 0, None),

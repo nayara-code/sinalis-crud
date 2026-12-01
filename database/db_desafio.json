@@ -1,0 +1,148 @@
+{
+    "desafio": [
+        {
+            "id": 1,
+            "trilha_id": 1,
+            "sinal": "Mão aberta acenando perto da testa",
+            "alternativas": [
+                "Olá / Oi",
+                "Obrigado",
+                "Por favor",
+                "Desculpa"
+            ],
+            "resposta": 0
+        },
+        {
+            "id": 2,
+            "trilha_id": 1,
+            "sinal": "Mão aberta tocando a testa e avançando para frente",
+            "alternativas": [
+                "Bom dia",
+                "Obrigado",
+                "Ajuda",
+                "Aguarde"
+            ],
+            "resposta": 1
+        },
+        {
+            "id": 3,
+            "trilha_id": 1,
+            "sinal": "Palma da mão esfregando suavemente o peito em círculo",
+            "alternativas": [
+                "Sair",
+                "Documento",
+                "Por favor",
+                "Senha"
+            ],
+            "resposta": 2
+        },
+        {
+            "id": 4,
+            "trilha_id": 2,
+            "sinal": "Dedos das duas mãos simulando digitação no ar",
+            "alternativas": [
+                "Mouse",
+                "Computador / Digitar",
+                "Impressora",
+                "Monitor"
+            ],
+            "resposta": 1
+        },
+        {
+            "id": 5,
+            "trilha_id": 2,
+            "sinal": "Mão em concha deslizando sobre a mesa com o indicador clicando",
+            "alternativas": [
+                "Teclado",
+                "Internet",
+                "Mouse",
+                "Planilha"
+            ],
+            "resposta": 2
+        },
+        {
+            "id": 6,
+            "trilha_id": 2,
+            "sinal": "Mãos desenhando um retângulo à frente do rosto para indicar tela",
+            "alternativas": [
+                "Tela / Monitor",
+                "Cabo",
+                "Pasta",
+                "E-mail"
+            ],
+            "resposta": 0
+        },
+        {
+            "id": 7,
+            "trilha_id": 3,
+            "sinal": "Mão girando botão imaginário seguida de dedos simulando chama",
+            "alternativas": [
+                "Geladeira",
+                "Forno / Fogão",
+                "Faca",
+                "Batedeira"
+            ],
+            "resposta": 1
+        },
+        {
+            "id": 8,
+            "trilha_id": 3,
+            "sinal": "Mãos abertas amassando uma massa imaginária sobre a bancada",
+            "alternativas": [
+                "Cortar",
+                "Ferver",
+                "Assar",
+                "Sovar / Fazer pão"
+            ],
+            "resposta": 3
+        },
+        {
+            "id": 9,
+            "trilha_id": 3,
+            "sinal": "Mão fechada segurando colher imaginária e girando em círculo",
+            "alternativas": [
+                "Misturar / Mexer",
+                "Pesar",
+                "Lavar",
+                "Servir"
+            ],
+            "resposta": 0
+        },
+        {
+            "id": 10,
+            "trilha_id": 4,
+            "sinal": "Mão aberta na altura do queixo movendo-se para frente seguida do sinal de dia",
+            "alternativas": [
+                "Boa noite (Good night)",
+                "Bom dia (Good morning)",
+                "Até logo (See you)",
+                "De nada (You're welcome)"
+            ],
+            "resposta": 1
+        },
+        {
+            "id": 11,
+            "trilha_id": 4,
+            "sinal": "Mão em 'L' com o polegar tocando o queixo em pequenos movimentos",
+            "alternativas": [
+                "Café (Coffee)",
+                "Livro (Book)",
+                "Água (Water)",
+                "Casa (House)"
+            ],
+            "resposta": 2
+        },
+        {
+            "id": 12,
+            "trilha_id": 4,
+            "sinal": "Duas mãos abertas unidas pelas laterais abrindo-se como páginas",
+            "alternativas": [
+                "Escola (School)",
+                "Trabalho (Work)",
+                "Caneta (Pen)",
+                "Livro (Book)"
+            ],
+            "resposta": 3
+        }
+    ]
+}
