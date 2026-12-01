@@ -58,18 +58,29 @@ sinalis-crud/
 ├── database/
 │   ├── db_usuario.json
 │   ├── db_trilha.json
-│   └── db_progresso.json
+│   ├── db_progresso.json
+│   └── db_desafio.json
 ├── services/
 │   ├── usuario.py
 │   ├── trilha.py
-│   └── progresso.py
+│   ├── progresso.py
+│   └── desafio.py
 ├── .gitignore
 ├── db.py
 ├── main.py
 └── README.md
 ```
 
-`db.py` centraliza a leitura e a gravação JSON. Os módulos em `services/` implementam as operações de cadastro, listagem, atualização e remoção, além do painel de progresso. Os dados de exemplo ficam em `database/`.
+`db.py` centraliza a leitura e a gravação JSON a partir da pasta do projeto. Os módulos em `services/` implementam as operações de cadastro, listagem, atualização e remoção, além do painel corporativo, dos desafios em Libras (quiz) e do ranking. Os dados de exemplo ficam em `database/`.
+
+## Requisitos atendidos
+
+1. **Python com CRUD completo e funções da solução:** `services/usuario.py` (`cadastrar_usuario`, `listar_usuarios`, `atualizar_usuario`, `deletar_usuario`), `services/trilha.py` (`cadastrar_trilha`, `listar_trilhas`, `atualizar_trilha`, `deletar_trilha`), `services/progresso.py` (`registrar_progresso`, `exibir_painel_corporativo`) e `services/desafio.py` (`cadastrar_desafio`, `jogar_quiz`, `ranking`).
+2. **Uso de lista, tupla e dicionário:** `services/usuario.py` (tuplas `PERFIS` e `NIVEIS` em `cadastrar_usuario`), `services/trilha.py` (tupla `CATEGORIAS`), `services/desafio.py` (listas, tuplas e dicionário de pontuações em `ranking`) e `main.py` (dicionários `acoes` e `menus`).
+3. **Funções para modularizar:** `main.py` (`menu_usuarios`, `menu_trilhas`, `menu_progresso`, `menu_desafios`) integrando funções isoladas em `db.py` e nos módulos de `services/`.
+4. **Manipulação de arquivos:** `db.py` (`consultar_db`, `salvar_db` e `_resolver_caminho` com `BASE_DIR`) para leitura e gravação persistente nos JSON de `database/`.
+5. **Tratamento de erros e exceções:** `db.py` (`try/except OSError` e `json.JSONDecodeError` em `consultar_db` e `salvar_db`), `main.py` (`try/except (KeyboardInterrupt, EOFError)` em `main`) e validações `try/except ValueError` nos módulos de `services/`.
+6. **Complexidade da implementação:** `services/desafio.py` (`jogar_quiz` com `random.sample`, pontuação e streak salvos no progresso; `ranking` com `sorted` e `key`) e `services/progresso.py` (`exibir_painel_corporativo`, `existe_progresso_do_usuario` e `existe_progresso_da_trilha`).
 
 ## Execução
 
@@ -79,7 +90,7 @@ Requisito: Python 3 instalado. O projeto usa somente a biblioteca padrão.
 python main.py
 ```
 
-Use os menus no terminal para gerenciar usuários, trilhas e progresso. Os arquivos JSON são lidos e gravados em relação ao diretório de execução.
+Também funciona a partir da pasta pai (`python sinalis-crud/main.py`). Use os menus no terminal para gerenciar usuários, trilhas, progresso e desafios em Libras.
 
 ## Integrantes do Squad 02
 
