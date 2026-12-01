@@ -1,5 +1,5 @@
 from db import consultar_db, salvar_db
-
+ 
 
 CAMINHO_DB = "database/db_usuario.json"
 CHAVE = "user"
